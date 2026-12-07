@@ -6,6 +6,6 @@ if ~(ischar(name) || isstring(name))
     return;
 end
 tf = ismember(lower(strtrim(char(name))), ...
-    {'jitterfraction', 'drawtrajectory', 'zoom', 'view'});
+    {'jitterfraction', 'drawtrajectory', 'zoom', 'mri_shift_mm', 'view'});
 
 end

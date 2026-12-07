@@ -222,6 +222,7 @@ Copy `cl_example_visualization_settings.m` as a starting point for new projects.
 | `JitterFraction` | `0` | Random offset in the **slice plane only**: left–right on coronal, anterior–posterior on sagittal. Range = fraction × marker diameter. Typical: `0.3`–`0.75`. Depth is never jittered. |
 | `DrawTrajectory` | `false` | One dashed white line per unique grid column on the slice; jitter moves markers only, not the line |
 | `Zoom` | `1` | Linear zoom on the slice image. `1` = full image (default). `2` = central 50%. `4` = central 25%. Applied after `imagesc` via `cl_apply_slice_zoom`. |
+| `MRI_shift_mm` | `0` | Vertical pan in mm, only when `Zoom` > 1. Negative moves the image and markers up (`-20` = 20 mm up). Ignored at `Zoom` = 1. |
 
 Pass as struct fields, or as trailing name-value pairs (`'zoom', 2`, case-insensitive). `cl_merge_plot_opts` merges struct + pairs.
 
@@ -236,6 +237,10 @@ addpath('path/to/chamberlain/Pulv_bodysignals');
 report = cl_pulv_bodysignals_bacchus_build_db;
 cl_plot_electrode_localization('cl_pulv_bodysignals_bacchus_penetration_db', ...
     'Pulv_bodysignals_dPul_R');
+
+% Coronal overview; one VOI file per experiment_id next to the VMR:
+cl_pulv_bodysignals_plot_monkey_coronal_overview( ...
+    'cl_pulv_bodysignals_bacchus_penetration_db', 'SaveVoi', true);
 
 % Magnus (set VMR paths in cl_pulv_bodysignals_magnus_build_db before plotting):
 report = cl_pulv_bodysignals_magnus_build_db;

@@ -5,14 +5,17 @@ function fig = cl_pulv_bodysignals_plot_monkey_coronal_overview(db_file, varargi
 % slice count (L then R) across all rows.
 %
 % Example:
+%   cl_pulv_bodysignals_plot_monkey_coronal_overview('cl_pulv_bodysignals_bacchus_penetration_db');
 %   cl_pulv_bodysignals_plot_monkey_coronal_overview( ...
-%       'cl_pulv_bodysignals_bacchus_penetration_db');
+%       'cl_pulv_bodysignals_bacchus_penetration_db', 'SaveVoi', true);
 
 p = inputParser;
 addRequired(p, 'db_file', @(x) ischar(x) || isstring(x));
 addParameter(p, 'TargetOrder', {'VP', 'dPul', 'MD'}, @iscell);
 addParameter(p, 'YDirection', 'descend', @(x) ismember(x, {'ascend', 'descend'}));
 addParameter(p, 'DefaultMarkerSize', 3, @(x) isnumeric(x) && isscalar(x));
+addParameter(p, 'SaveVoi', true, @(x) islogical(x) || (isnumeric(x) && isscalar(x)));
+addParameter(p, 'VoiRadiusVox', 2, @(x) isnumeric(x) && isscalar(x) && x > 0);
 parse(p, db_file, varargin{:});
 db_file = char(p.Results.db_file);
 
@@ -154,6 +157,10 @@ for si = 1:n_slices
         grid_id, n_sites, n_unique_sites, n_trajectories)};
     cl_plot_coronal_slice_ax(ax, vmr_ud, y_mm(si), xyz_mm, marker_style, ...
         plot_opts, opts.DefaultMarkerSize, panel_title);
+end
+
+if opts.SaveVoi
+    cl_save_penetration_voi(data, grid_spacing, vmr_ud, opts.VoiRadiusVox);
 end
 
 end

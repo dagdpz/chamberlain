@@ -6,7 +6,7 @@ if ~isstruct(s) || isempty(fieldnames(s))
     return;
 end
 names = lower(fieldnames(s));
-plot_fields = {'jitterfraction', 'drawtrajectory', 'zoom', 'view'};
+plot_fields = {'jitterfraction', 'drawtrajectory', 'zoom', 'mri_shift_mm', 'view'};
 marker_fields = {'facecolor', 'edgecolor', 'facealpha', 'edgealpha', 'markersize', 'linewidth'};
 tf = any(ismember(names, plot_fields)) && ~any(ismember(names, marker_fields));
 

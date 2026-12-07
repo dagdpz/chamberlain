@@ -62,7 +62,7 @@ if UD.y_mm ~= xyz_mm(2), % new coronal slice
     imagesc(squeeze(UD.X(y+1,:,:))); % add 1 to match BV (where slice numbers seems to start from 0)
     UD.y_mm = xyz_mm(2);
     colormap(gray); axis square;
-    cl_apply_slice_zoom(gca, slice_opts.Zoom);
+    cl_apply_slice_zoom(gca, slice_opts.Zoom, UD.voxel_size, slice_opts.MRI_shift_mm);
     cl_plot_slice_scale_bar(gca, UD.voxel_size, 'View', 'coronal', ...
         'LineWidth', 3, 'LabelFontSize', 14, 'TextFontSize', 14);
     

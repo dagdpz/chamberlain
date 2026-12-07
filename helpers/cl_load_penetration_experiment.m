@@ -25,5 +25,12 @@ end
 if exist('monkey', 'var')
     data.monkey = monkey;
 end
+if exist('monkey_prefix', 'var')
+    data.monkey_prefix = monkey_prefix;
+elseif isfield(data, 'monkey') && ~isempty(data.monkey)
+    data.monkey_prefix = [upper(data.monkey(1:min(2, end))) '_'];
+else
+    data.monkey_prefix = '';
+end
 
 end

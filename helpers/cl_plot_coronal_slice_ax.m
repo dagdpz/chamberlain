@@ -30,7 +30,7 @@ end
 
 title(ax, title_lines, 'Interpreter', 'none', 'FontSize', 8);
 set(ax, 'XTick', [], 'YTick', []);
-cl_apply_slice_zoom(ax, slice_opts.Zoom);
+cl_apply_slice_zoom(ax, slice_opts.Zoom, vmr_ud.voxel_size, slice_opts.MRI_shift_mm);
 cl_plot_slice_scale_bar(ax, vmr_ud.voxel_size, 'View', 'coronal', ...
     'LineWidth', 2, 'LabelFontSize', 10, 'TextFontSize', 8);
 
